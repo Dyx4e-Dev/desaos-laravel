@@ -76,4 +76,18 @@ class Phase1VerificationTest extends TestCase
         $homestay = Homestay::with('images')->first();
         $this->assertTrue($homestay->images->count() > 0);
     }
+
+    public function test_registration_redirect()
+    {
+        $response = $this->post('/register', [
+            'name' => 'Test User',
+            'email' => 'testuser@desaos.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+        $response->assertRedirect('/');
+        $user = User::where('email', 'testuser@desaos.com')->first();
+        $this->assertNotNull($user);
+        $this->assertEquals(User::ROLE_CUSTOMER, $user->role);
+    }
 }
