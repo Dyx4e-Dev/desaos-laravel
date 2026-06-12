@@ -10,6 +10,7 @@ class QrTicketFactory extends Factory
     {
         return [
             'ticket_code' => 'TKT-' . strtoupper($this->faker->bothify('?????####')),
+            'qr_image_path' => 'public/tickets/dummy.png',
             'status' => $this->faker->randomElement(['active', 'used']),
             'issued_at' => now(),
             'expired_at' => now()->addDays(7),

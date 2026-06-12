@@ -13,6 +13,7 @@ class QrTicket extends Model
     protected $fillable = [
         'booking_id',
         'ticket_code',
+        'qr_image_path',
         'status',
         'issued_at',
         'expired_at',

@@ -43,6 +43,10 @@ class BookingController extends Controller
             $booking->transaction()->update(['status' => 'failed']);
         }
         
+        if (in_array($status, ['confirmed', 'completed'])) {
+            app(\App\Services\QrTicketService::class)->generateTicketForBooking($booking);
+        }
+        
         return redirect()->back()->with('success', "Booking marked as $status.");
     }
 }
