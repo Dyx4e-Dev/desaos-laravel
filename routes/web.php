@@ -3,13 +3,18 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [\App\Http\Controllers\Public\HomeController::class, 'index'])->name('home');
+Route::get('/packages', [\App\Http\Controllers\Public\PackageController::class, 'index'])->name('packages.index');
+Route::get('/packages/{slug}', [\App\Http\Controllers\Public\PackageController::class, 'show'])->name('packages.show');
 
 Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])
     ->middleware(['auth', 'verified', 'role:super_admin,village_admin'])
     ->name('dashboard');
+
+Route::middleware(['auth', 'verified', 'role:super_admin,village_admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::post('packages/{package}/restore', [App\Http\Controllers\Admin\TourismPackageController::class, 'restore'])->name('packages.restore')->withTrashed();
+    Route::resource('packages', App\Http\Controllers\Admin\TourismPackageController::class)->withTrashed(['show', 'edit', 'update', 'destroy']);
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
