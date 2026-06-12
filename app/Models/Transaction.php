@@ -11,6 +11,7 @@ class Transaction extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
+        'transaction_reference',
         'booking_id',
         'subtotal',
         'tax',

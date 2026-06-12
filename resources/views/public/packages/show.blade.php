@@ -55,7 +55,7 @@
                             </div>
                         </dl>
                         <div class="mt-8">
-                            <button type="button" disabled class="block w-full rounded-md bg-gray-300 px-3 py-2 text-center text-sm font-semibold text-gray-500 shadow-sm cursor-not-allowed">Booking Coming Soon</button>
+                            <a href="{{ route('bookings.create', $package->slug) }}" class="block w-full rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Book Now</a>
                         </div>
                     </div>
                 </div>

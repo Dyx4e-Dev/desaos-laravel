@@ -14,6 +14,14 @@ Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'ind
 Route::middleware(['auth', 'verified', 'role:super_admin,village_admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::post('packages/{package}/restore', [App\Http\Controllers\Admin\TourismPackageController::class, 'restore'])->name('packages.restore')->withTrashed();
     Route::resource('packages', App\Http\Controllers\Admin\TourismPackageController::class)->withTrashed(['show', 'edit', 'update', 'destroy']);
+    Route::resource('bookings', App\Http\Controllers\Admin\BookingController::class)->only(['index', 'update']);
+});
+
+Route::middleware(['auth', 'verified', 'role:customer'])->group(function () {
+    Route::get('/my-bookings', [\App\Http\Controllers\Public\BookingController::class, 'index'])->name('bookings.index');
+    Route::get('/bookings/create/{package:slug}', [\App\Http\Controllers\Public\BookingController::class, 'create'])->name('bookings.create');
+    Route::post('/bookings/{package}', [\App\Http\Controllers\Public\BookingController::class, 'store'])->name('bookings.store');
+    Route::get('/bookings/{booking_code}', [\App\Http\Controllers\Public\BookingController::class, 'show'])->name('bookings.show');
 });
 
 Route::middleware('auth')->group(function () {
